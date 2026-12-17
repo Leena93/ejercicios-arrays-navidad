@@ -1,73 +1,86 @@
 const godofredo = {
-username: 'godofredo_23',
-bio: '',
-website: null,
-followers: 1280,
-isVerified: false,
-posts: [
-{ id: 1, caption: 'Primer día en el máster 🤓 ', likes: 87 },
-{ id: 2, caption: '', likes: 152 },
-{ id: 3, caption: 'Domingo de paella', likes: 61 },
-],
+    username: 'godofredo_23',
+    bio: '',
+    website: null,
+    followers: 1280,
+    isVerified: false,
+    posts: [
+        { id: 1, caption: 'Primer día en el máster 🤓 ', likes: 87 },
+        { id: 2, caption: '', likes: 152 },
+        { id: 3, caption: 'Domingo de paella', likes: 61 },
+    ],
 };
-
 const rutofisio = {
-username: 'rutofisio.fit',
-bio: 'Entreno, como, repito 💪',
-website: 'https://rutofisio.fit',
-followers: 0,
-isVerified: true,
-posts: [],
+    username: 'rutofisio.fit',
+    bio: 'Entreno, como, repito 💪 ',
+    website: 'https://rutofisio.fit',
+    followers: 0,
+    isVerified: true,
+    posts: [],
 };
 
-// getUsernameText(profile) : 
 function getUsernameText(profile) {
-  const withAtSign = ['@', profile.username];
+    let text = '@' + profile.username;
 
-  if (profile.isVerified) {
-    withAtSign.push(' ✓');
-  }
+    if (profile.isVerified) {
+        text = text + ' ✔';
+    }
 
-  let result = '';
-  for (const partName of withAtSign) {
-    result += partName;
-  }
-
-  return result;
+    return text;
 }
-console.log(getUsernameText(godofredo));
-console.log(getUsernameText(rutofisio));
-// getBioText(profile) :
+
+function getUsernameText(profile) {
+    if (profile.isVerified) {
+        return '@' + profile.username + ' ✔';
+    } else {
+        return '@' + profile.username;
+    }
+}
+// console.log(getUsernameText(godofredo));
+
 function getBioText(profile) {
-    return profile.bio || 'Sin biografía';
+    if (profile.bio) {
+        return profile.bio;
+    } else {
+        return 'Sin biografía';
+    }
 }
+
 console.log(getBioText(godofredo));
 console.log(getBioText(rutofisio));
-// getWebsiteText(profile) :
+
 function getWebsiteText(profile) {
-    return profile.website || 'Sin enlace';
+    if (profile.website) {
+        return profile.website;
+    } else {
+        return 'Sin enlace';
+    }
 }
+
 console.log(getWebsiteText(godofredo));
 console.log(getWebsiteText(rutofisio));
-// getTotalLikes(profile) :
+
 function getTotalLikes(profile) {
     let total = 0;
-    for (const post of profile.posts) {
-        total += post.likes;
-    }
-    return total;
+    profile.posts.forEach(function (post) {
+        total = total + post.likes;
+    });
+    return 'El total de likes es: ' + total;
 }
+
 console.log(getTotalLikes(godofredo));
 console.log(getTotalLikes(rutofisio));
-// countPostsWithoutCaption(profile) :
-function postsWithoutCaption(profile) {
-    let count = 0;
-    for (const post of profile.posts) {
-        if (post.caption === '') {
-            count = count +1;
+
+function countPostsWithoutCaption(profile) {
+    let acumulator = 0;
+    profile.posts.forEach(function (post) {
+        if (!post.caption) {
+            acumulator = acumulator + 1;
         }
-    }
-    return count;
+    });
 }
-console.log(postsWithoutCaption(godofredo));
-console.log(postsWithoutCaption(rutofisio));
+
+console.log(countPostsWithoutCaption(godofredo));
+console.log(countPostsWithoutCaption(rutofisio));
+
+//este lo corregimos ayer con Samu
